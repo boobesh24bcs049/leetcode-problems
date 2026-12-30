@@ -1,14 +1,13 @@
 import java.util.*;
 class Solution {
     public int majorityElement(int[] nums) {
-        int n= nums.length;
-        Hashtable<Integer,Integer> ht= new Hashtable<>();
-
-        for(int i:nums) ht.put(i,ht.getOrDefault(i, 0) + 1);
-
-        for(Map.Entry<Integer,Integer> i: ht.entrySet()){
-            if(i.getValue()>n/2) return i.getKey();
+        int c=nums[0];
+        int v=1;
+        for(int i=1;i<nums.length;i++){
+            if(v==0) c=nums[i];
+            if(c==nums[i]) v++;
+            else v--;
         }
-        return 0;
+        return c;
     }
 }
